@@ -1,0 +1,33 @@
+kelompok,query,expected_faq,top3_faq,top1_question,top1_score,top3_scores,rank_benar,hit@1,hit@3,jawaban_llm,llm_bilang_tidak_tahu
+jelas ada,Metode pembayaran apa saja yang tersedia?,17,"17, 22, 20",Metode pembayaran apa saja yang tersedia?,0.7859,"0.786, 0.715, 0.694",1.0,True,True,"Halo! Kami mendukung transfer bank, kartu kredit/debit, e-wallet, dan pembayaran melalui minimarket rekanan.
+
+Sumber: FAQ #17",False
+jelas ada,Bagaimana cara membatalkan pesanan yang sudah saya buat?,3,"3, 24, 8",Bagaimana cara membatalkan pesanan yang sudah dibuat?,0.7802,"0.780, 0.704, 0.691",1.0,True,True,"Halo! Pesanan Anda dapat dibatalkan melalui halaman 'Pesanan Saya' selama status masih 'Diproses'. Setelah status berubah menjadi 'Dikirim', pembatalan tidak dapat dilakukan.
+
+Sumber: FAQ #3",False
+parafrase,"Barang yang saya beli datang dalam keadaan pecah, harus bagaimana?",16,"16, 54, 24",Apa yang harus dilakukan jika paket diterima dalam kondisi rusak?,0.7521,"0.752, 0.712, 0.696",1.0,True,True,"Halo! Segera ambil foto/video kondisi paket saat diterima dan laporkan melalui menu komplain dalam waktu 2x24 jam sejak barang diterima.
+
+Sumber: FAQ #16",False
+parafrase,"Saya tidak ingat kata sandi akun saya, gimana cara masuk lagi?",32,"32, 55, 31","Saya lupa password akun, bagaimana cara mengaturnya ulang?",0.7694,"0.769, 0.706, 0.646",1.0,True,True,"Halo! Untuk mengatasi kendala tersebut, Anda dapat mengikuti langkah-langkah berikut:
+1. Klik 'Lupa Password' pada halaman login.
+2. Masukkan email terdaftar.
+3. Ikuti instruksi reset password yang dikirim ke email Anda.
+
+Sumber: FAQ #32",False
+parafrase,"Kalau barang sudah saya retur, kapan uang saya balik?",25,"25, 27, 24",Berapa lama proses refund setelah pengembalian disetujui?,0.7783,"0.778, 0.708, 0.701",1.0,True,True,"Halo! Dana refund biasanya diproses dalam 3-7 hari kerja setelah barang dikembalikan diterima dan diverifikasi penjual.
+
+Sumber: FAQ #25",False
+parafrase,bisa nyicil nggak kalau belanja di sini?,20,"20, 22, 17",Apakah saya bisa membayar dengan cicilan?,0.7833,"0.783, 0.682, 0.676",1.0,True,True,"Halo! Fitur cicilan tersedia untuk transaksi dengan kartu kredit tertentu pada nominal minimal yang ditentukan pihak bank.
+
+Sumber: FAQ #20",False
+parafrase,"Kode diskon saya ditolak terus pas mau bayar, kenapa ya?",38,"38, 37, 39",Kenapa kode voucher saya tidak bisa digunakan?,0.7466,"0.747, 0.710, 0.664",1.0,True,True,"Halo! Kode voucher Anda mungkin tidak bisa digunakan karena sudah kedaluwarsa, tidak berlaku untuk kategori produk tersebut, atau telah mencapai batas penggunaan maksimal.
+
+Sumber: FAQ #38",False
+parafrase,Udah lewat seminggu kok kiriman saya belum nyampe juga?,12,"14, 12, 52",Kenapa status pengiriman saya tidak berubah selama beberapa hari?,0.7759,"0.776, 0.772, 0.746",2.0,False,True,"Halo! Jika paket Anda melebihi estimasi pengiriman lebih dari 3 hari, silakan hubungi customer service dengan menyertakan nomor resi untuk ditelusuri lebih lanjut.
+
+Sumber: FAQ #12",False
+tidak ada,Apakah saya bisa membayar pakai Bitcoin atau kripto?,-,"17, 22, 18",Metode pembayaran apa saja yang tersedia?,0.6805,"0.680, 0.658, 0.638",,,,"Mohon maaf, informasi tersebut belum tersedia di FAQ kami. Silakan hubungi customer service melalui live chat, email resmi, atau nomor telepon di halaman bantuan.
+Sumber: -",True
+tidak ada,Apakah platform ini menjual tiket pesawat dan hotel?,-,"1, 2, 17",Bagaimana cara melakukan pemesanan di platform ini?,0.6615,"0.661, 0.648, 0.640",,,,"Mohon maaf, informasi tersebut belum tersedia di FAQ kami. Silakan hubungi customer service melalui live chat, email resmi, atau nomor telepon di halaman bantuan.
+
+Sumber: -",True

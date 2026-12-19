@@ -1,0 +1,9 @@
+kelompok,query,expected,rank_semantic,rank_keyword,top3_keyword
+jelas ada,Metode pembayaran apa saja yang tersedia?,17,1,1.0,"17, 19, 23"
+jelas ada,Bagaimana cara membatalkan pesanan yang sudah saya buat?,3,1,1.0,"3, 47, 44"
+parafrase,"Barang yang saya beli datang dalam keadaan pecah, harus bagaimana?",16,1,2.0,"54, 16, 24"
+parafrase,"Saya tidak ingat kata sandi akun saya, gimana cara masuk lagi?",32,1,,"41, 35, 55"
+parafrase,"Kalau barang sudah saya retur, kapan uang saya balik?",25,1,,"54, 24, 3"
+parafrase,bisa nyicil nggak kalau belanja di sini?,20,1,,"42, 48, 6"
+parafrase,"Kode diskon saya ditolak terus pas mau bayar, kenapa ya?",38,1,2.0,"37, 38, 39"
+parafrase,Udah lewat seminggu kok kiriman saya belum nyampe juga?,12,2,,"21, 59, 39"

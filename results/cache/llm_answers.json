@@ -1,0 +1,57 @@
+{
+ "1ce107d70ba7727164b8372a752451a4c2abc070515c18d7d4eaa47c79d0596c": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Halo! Tentu, fitur cicilan tersedia untuk transaksi dengan kartu kredit tertentu pada nominal minimal yang ditentukan pihak bank.\n\nSumber: FAQ #20",
+  "latency_s": 0.71
+ },
+ "9b1b7d71e25e162c5758006d93cab6032348a213e32bd17fcb8a068ae3e45db8": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Halo! Kami mendukung transfer bank, kartu kredit/debit, e-wallet, dan pembayaran melalui minimarket rekanan.\n\nSumber: FAQ #17",
+  "latency_s": 0.51
+ },
+ "cc685d0a302c394e5408f7d24af0cd34c90fa67f2746530cfcd7ea0f9d2a4ada": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Halo! Pesanan Anda dapat dibatalkan melalui halaman 'Pesanan Saya' selama status masih 'Diproses'. Setelah status berubah menjadi 'Dikirim', pembatalan tidak dapat dilakukan.\n\nSumber: FAQ #3",
+  "latency_s": 0.57
+ },
+ "ca498deb93c65b63738f6ff884a5c58f79822d1f42910997dac4efff1728a6dc": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Halo! Segera ambil foto/video kondisi paket saat diterima dan laporkan melalui menu komplain dalam waktu 2x24 jam sejak barang diterima.\n\nSumber: FAQ #16",
+  "latency_s": 0.52
+ },
+ "0a49a5b941122ae594be4f265708f0bb68944a4e66d80159e5a015e543f1d74f": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Halo! Untuk mengatasi kendala tersebut, Anda dapat mengikuti langkah-langkah berikut:\n1. Klik 'Lupa Password' pada halaman login.\n2. Masukkan email terdaftar.\n3. Ikuti instruksi reset password yang dikirim ke email Anda.\n\nSumber: FAQ #32",
+  "latency_s": 0.6
+ },
+ "0fe59a322f8854f9a7936aa52435c951483c8dcc768b0124101ec29ec94dedeb": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Halo! Dana refund biasanya diproses dalam 3-7 hari kerja setelah barang dikembalikan diterima dan diverifikasi penjual.\n\nSumber: FAQ #25",
+  "latency_s": 0.54
+ },
+ "054c4f9b428edf8652df15649f73f92b241669a289a03b45f95e6de40dea249a": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Halo! Fitur cicilan tersedia untuk transaksi dengan kartu kredit tertentu pada nominal minimal yang ditentukan pihak bank.\n\nSumber: FAQ #20",
+  "latency_s": 0.6
+ },
+ "6d1fedea2e9c5fe37f6c68a0eb6469e309b761a3ea370b9d14f7bfe3ba8292e5": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Halo! Kode voucher Anda mungkin tidak bisa digunakan karena sudah kedaluwarsa, tidak berlaku untuk kategori produk tersebut, atau telah mencapai batas penggunaan maksimal.\n\nSumber: FAQ #38",
+  "latency_s": 0.48
+ },
+ "aa2c2cc2a9a64c02ee4310a3de71c08c462becd0e8b89f43411a641d29315ff8": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Halo! Jika paket Anda melebihi estimasi pengiriman lebih dari 3 hari, silakan hubungi customer service dengan menyertakan nomor resi untuk ditelusuri lebih lanjut.\n\nSumber: FAQ #12",
+  "latency_s": 0.6
+ },
+ "86d9dced9aebcc3b0c74ccbf8b2d15b1d2bf5d57af8fbcc67d022f3e47fbc628": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Mohon maaf, informasi tersebut belum tersedia di FAQ kami. Silakan hubungi customer service melalui live chat, email resmi, atau nomor telepon di halaman bantuan.\nSumber: -",
+  "latency_s": 0.5
+ },
+ "9d3a0e2435c04249a755b0bac3dd71d3dd144f861d98690583a22aba67085e3f": {
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Mohon maaf, informasi tersebut belum tersedia di FAQ kami. Silakan hubungi customer service melalui live chat, email resmi, atau nomor telepon di halaman bantuan.\n\nSumber: -",
+  "latency_s": 0.42
+ }
+}
