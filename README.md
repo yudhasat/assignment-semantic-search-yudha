@@ -1,7 +1,5 @@
 # Semantic Search & LLM Application: Asisten FAQ E-commerce
 
-> Status: draft. Bagian **Hasil Pengujian**, **Analisis**, dan **Keterbatasan** dilengkapi setelah notebook dijalankan dengan Gemini API.
-
 Prototype asisten customer service yang mencari entri FAQ paling relevan dengan **semantic search**
 (Gemini Embeddings + FAISS), lalu menyusun jawaban natural dengan **LLM Gemini** berdasarkan FAQ yang ditemukan.
 
@@ -58,15 +56,112 @@ Notebook memakai file tersebut jika sudah ada, sehingga bisa dijalankan ulang da
 
 ## 3. Hasil pengujian
 
-_Akan diisi setelah notebook dijalankan dengan Gemini API._
+Notebook dijalankan dengan `gemini-embedding-001` (768 dimensi), FAISS `IndexFlatIP` (cosine), top-k = 3,
+dan LLM `gemini-3.5-flash-lite` (temperature 0.2). Pemeriksaan pipeline:
+
+- Shape embedding **(59, 768)**, semua vektor ternormalisasi (norma = 1.0).
+- Index FAISS berisi **59 vektor = 59 entri FAQ**; setiap FAQ menemukan dirinya sendiri di peringkat 1 (59/59).
+
+Diuji **10 query**: 2 query yang jelas ada di FAQ, 6 query parafrase / sinonim / bahasa sehari-hari, dan 2 query yang tidak ada di FAQ.
+FAQ yang seharusnya ditemukan ditentukan manual dengan membaca knowledge base sebelum pengujian.
+Tabel lengkap (termasuk jawaban LLM utuh): [`documentation/retrieval_test_results.md`](documentation/retrieval_test_results.md)
+dan [`results/retrieval_test_results.csv`](results/retrieval_test_results.csv).
+
+| # | Kelompok | Query | FAQ benar | Top-3 hasil (skor cosine) | Peringkat FAQ benar | Jawaban LLM |
+|---|---|---|---|---|---|---|
+| 1 | Jelas ada | Metode pembayaran apa saja yang tersedia? | #17 | #17 (0.786), #22 (0.715), #20 (0.694) | 1 | Benar, sesuai FAQ #17 |
+| 2 | Jelas ada | Bagaimana cara membatalkan pesanan yang sudah saya buat? | #3 | #3 (0.780), #24 (0.704), #8 (0.691) | 1 | Benar, sesuai FAQ #3 |
+| 3 | Parafrase | Barang yang saya beli datang dalam keadaan **pecah**, harus bagaimana? | #16 | #16 (0.752), #54 (0.712), #24 (0.696) | 1 | Benar, sesuai FAQ #16 |
+| 4 | Parafrase | Saya tidak ingat **kata sandi** akun saya, gimana cara **masuk** lagi? | #32 | #32 (0.769), #55 (0.706), #31 (0.646) | 1 | Benar, dalam bentuk 3 langkah |
+| 5 | Parafrase | Kalau barang sudah saya **retur**, kapan **uang saya balik**? | #25 | #25 (0.778), #27 (0.708), #24 (0.701) | 1 | Benar, sesuai FAQ #25 |
+| 6 | Parafrase | bisa **nyicil** nggak kalau belanja di sini? | #20 | #20 (0.783), #22 (0.682), #17 (0.676) | 1 | Benar, sesuai FAQ #20 |
+| 7 | Parafrase | **Kode diskon** saya **ditolak** terus pas mau bayar, kenapa ya? | #38 | #38 (0.747), #37 (0.710), #39 (0.664) | 1 | Benar, sesuai FAQ #38 |
+| 8 | Parafrase | Udah lewat seminggu kok **kiriman** saya belum **nyampe** juga? | #12 | #14 (0.776), #12 (0.772), #52 (0.746) | 2 | Benar, LLM memilih FAQ #12 |
+| 9 | Tidak ada | Apakah saya bisa membayar pakai Bitcoin atau kripto? | - | #17 (0.680), #22 (0.658), #18 (0.638) | - | Menolak dengan sopan (kalimat baku) |
+| 10 | Tidak ada | Apakah platform ini menjual tiket pesawat dan hotel? | - | #1 (0.661), #2 (0.648), #17 (0.640) | - | Menolak dengan sopan (kalimat baku) |
+
+**Ringkasan metrik retrieval** (8 query yang jawabannya ada di FAQ):
+
+| Kelompok | Jumlah | Hit@1 | Hit@3 | MRR | Rata-rata skor top-1 |
+|---|---|---|---|---|---|
+| Jelas ada | 2 | 1.00 | 1.00 | 1.00 | 0.783 |
+| Parafrase | 6 | 0.83 | 1.00 | 0.92 | 0.768 |
+| **Semua** | **8** | **0.88** | **1.00** | **0.94** | **0.771** |
+
+**Semantic search vs pencarian kata kunci (TF-IDF)** pada 8 query yang sama:
+
+| Metode | Hit@1 | Hit@3 |
+|---|---|---|
+| Semantic search (Gemini + FAISS) | **0.88** | **1.00** |
+| Kata kunci (TF-IDF) | 0.25 | 0.50 |
+
+**Kualitas jawaban LLM:** 8/8 query yang bisa dijawab dijawab benar dan mencantumkan nomor FAQ sumber yang tepat;
+2/2 query di luar FAQ ditolak dengan kalimat baku tanpa mengarang. Tidak ada angka atau syarat baru di luar FAQ.
+Waktu respons LLM rata-rata 0.55 detik per jawaban (0.42 sampai 0.71 detik, 11 panggilan).
 
 ## 4. Analisis relevansi
 
-_Akan diisi setelah notebook dijalankan dengan Gemini API._
+**Query yang retrieval-nya akurat.**
+- **Query jelas (#1, #2)**: FAQ yang benar ada di peringkat 1 dengan skor tertinggi di seluruh pengujian (0.78 sampai 0.79).
+  Ini wajar karena kalimatnya hampir sama dengan pertanyaan FAQ.
+- **Query parafrase (#3 sampai #7)**: semuanya peringkat 1, padahal kata kuncinya berbeda dari FAQ:
+  "pecah" ↔ "rusak", "kata sandi / masuk" ↔ "password / login", "retur / uang balik" ↔ "pengembalian / refund",
+  "nyicil" ↔ "cicilan", "kode diskon ditolak" ↔ "kode voucher tidak bisa digunakan".
+  Skornya (0.75 sampai 0.78) hampir setara dengan query jelas, artinya embedding menangkap **makna**, bukan kata yang sama.
+- Bukti paling jelas ada di pembanding TF-IDF: untuk query #4, #5, #6, dan #8, pencarian kata kunci **tidak menemukan FAQ yang benar
+  sama sekali** di top-3 (misalnya "nyicil" tidak cocok dengan kata apa pun di FAQ, sehingga TF-IDF malah mengembalikan FAQ soal keaslian produk).
+  Semantic search menaikkan Hit@3 dari 0.50 menjadi 1.00.
+
+**Query yang kurang tepat.**
+- **Query #8** ("udah lewat seminggu kok kiriman belum nyampe") menempatkan FAQ #14 (status pengiriman tidak berubah) di peringkat 1,
+  dan FAQ #12 yang paling tepat di peringkat 2 dengan selisih skor hanya **0.004**. Kedua FAQ ini memang bertopik sangat mirip
+  (paket terlambat), dan FAQ #52 (resi belum bisa dilacak) juga ikut masuk dengan skor 0.746. Jadi ini bukan kesalahan besar,
+  melainkan knowledge base yang punya beberapa FAQ tumpang tindih. Karena 3 FAQ dikirim ke LLM, LLM tetap memilih FAQ #12
+  ("melebihi estimasi lebih dari 3 hari, hubungi CS"), yang paling cocok dengan "sudah seminggu". Ini menunjukkan manfaat top-k > 1
+  plus LLM sebagai penyaring.
+- Peringkat 2 dan 3 sering berisi FAQ satu kategori yang tidak menjawab pertanyaan (misalnya query #2 tentang membatalkan pesanan
+  mendapat FAQ #24 tentang pengembalian barang). FAQ tambahan ini tidak mengganggu karena prompt meminta LLM mengabaikan FAQ yang tidak relevan,
+  dan di semua kasus LLM hanya mengutip FAQ yang tepat.
+
+**Query di luar knowledge base (#9, #10).**
+- FAISS **selalu mengembalikan 3 hasil**, walaupun tidak ada yang relevan. Untuk "bayar pakai Bitcoin", sistem menemukan FAQ seputar
+  pembayaran (topiknya mirip, tetapi tidak menjawab); untuk "tiket pesawat dan hotel", hasilnya FAQ umum tentang pemesanan.
+- Skor top-1 query di luar FAQ lebih rendah (0.66 sampai 0.68) dibanding query yang bisa dijawab (minimal 0.747), tetapi **selisihnya tipis**
+  (sekitar 0.07), dan skor peringkat 2 dari query yang bisa dijawab (0.68 sampai 0.72) masuk ke rentang yang sama. Skor Gemini embedding
+  cenderung berkumpul di rentang sempit, jadi skor saja belum cukup untuk memutuskan "tidak tahu".
+- Yang menyelamatkan adalah **prompt**: aturan "jawab hanya dari Context, jika tidak ada balas dengan kalimat baku" membuat LLM menolak
+  di kedua kasus. Untuk Bitcoin, LLM tidak menebak "bisa" atau "tidak bisa" meskipun daftar metode pembayaran (FAQ #17) ada di context.
+  Ini perilaku yang aman (tidak berhalusinasi), walaupun sedikit kaku: jawaban yang lebih membantu bisa menyebutkan metode yang tersedia
+  sambil menjelaskan bahwa kripto tidak tercantum di FAQ.
+
+**Kualitas jawaban LLM.**
+- Jawaban **faithful**: isinya parafrase dekat dari teks FAQ, tanpa menambah angka atau syarat. Format diikuti (singkat, Bahasa Indonesia,
+  ada `Sumber: FAQ #...`), dan untuk jawaban berupa prosedur (#4) LLM otomatis memakai langkah bernomor sesuai instruksi Format.
+- Kekurangannya, jawaban cenderung **generik**: semuanya dibuka dengan "Halo!" dan hampir menyalin FAQ. Pada query #8, pelanggan menyebut
+  "sudah seminggu", tetapi jawaban tidak menghubungkannya secara eksplisit ("karena sudah lebih dari 3 hari dari estimasi, silakan hubungi CS").
+  Kualitas jawaban dibatasi oleh isi FAQ itu sendiri.
+
+**Kesimpulan.** Pipeline end-to-end berjalan baik: retrieval tepat di peringkat 1 untuk 7 dari 8 query dan masuk top-3 untuk 8 dari 8,
+termasuk semua query parafrase, dan LLM menjawab sesuai context serta mengaku tidak tahu pada pertanyaan di luar FAQ.
 
 ## 5. Keterbatasan sistem
 
-_Akan diisi setelah notebook dijalankan dengan Gemini API._
+1. **Tidak ada ambang skor (threshold).** FAISS selalu mengembalikan top-3 walaupun tidak relevan; keputusan "tidak tahu" sepenuhnya
+   bergantung pada LLM. Dari pengujian ini, ambang sekitar 0.71 akan memisahkan kedua kelompok, tetapi sampelnya terlalu kecil
+   untuk dipakai di produksi tanpa uji lebih banyak.
+2. **Rentang skor sempit.** Skor cosine FAQ yang tidak relevan pun sekitar 0.64 sampai 0.72, sehingga skor sulit dibaca sebagai "persen yakin".
+3. **FAQ yang tumpang tindih** (misalnya #12, #14, #52 soal paket terlambat; #24 dan #54 soal barang tidak sesuai) membuat urutan
+   peringkat bisa tertukar untuk pertanyaan yang ambigu.
+4. **Pengujian masih kecil**: 10 query, dan "FAQ yang benar" ditentukan manual oleh satu orang. Hasil Hit@1 0.88 belum tentu mewakili
+   ratusan pertanyaan pelanggan sungguhan (salah ketik, campuran bahasa, pertanyaan ganda dalam satu kalimat).
+5. **Satu pertanyaan, satu giliran**: belum ada memori percakapan, jadi pertanyaan lanjutan seperti "kalau yang itu berapa lama?" tidak dipahami.
+6. **Tidak ada data real-time**: sistem tidak bisa mengecek status pesanan atau resi pelanggan tertentu, hanya kebijakan umum dari FAQ.
+7. **Prompt yang ketat** membuat jawaban aman tetapi kadang kaku (kasus Bitcoin) dan generik.
+8. **Bergantung pada API Gemini**: butuh internet, API key, dan terkena batas kuota. Jika model embedding diganti, seluruh index harus dibuat ulang
+   (dicek otomatis lewat `vector_store/index_info.json`).
+
+**Ide pengembangan (menuju RAG penuh):** menambahkan ambang skor dan fallback ke CS, reranking hasil, menggabungkan pencarian kata kunci +
+semantic (hybrid search), memperluas set uji dengan pertanyaan pelanggan asli, dan menambahkan riwayat percakapan.
 
 ## 6. Cara menjalankan
 
